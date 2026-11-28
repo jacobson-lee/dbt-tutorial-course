@@ -1,8 +1,22 @@
 version: 2
 
+groups:
+  - name: sales
+    owner:
+      # 'name' or 'email' is required; additional properties allowed
+      email: sales@my-company.com
+  
+  - name: marketing
+    owner:
+      email: marketing@my-company.com
+
 models:
   - name: dim_orders
     description: "Table of order level information"
+    config: 
+      group: sales
+    
+    access: protected
     columns:
 
     # Columns from stg_ecommerce__orders
